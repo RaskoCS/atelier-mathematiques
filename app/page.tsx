@@ -4,12 +4,12 @@ const highlights = [
     label: "heures de cours dispensées",
   },
   {
-    number: "5/5",
-    label: "note moyenne sur les plateformes",
+    number: "CentraleSupélec",
+    label: "étudiant ingénieur",
   },
   {
-    number: "2×",
-    label: "admissible à l'ENS Ulm",
+    number: "Prépa scientifique",
+    label: "major de classe",
   },
 ];
 
@@ -18,19 +18,19 @@ const pillars = [
     number: "01",
     title: "Comprendre",
     description:
-      "Assimiler les notions en profondeur pour ne plus dépendre de l'apprentissage mécanique des formules.",
+      "Je vous aide à assimiler les notions en profondeur pour dépasser l'apprentissage mécanique des formules et comprendre réellement ce que vous faites.",
   },
   {
     number: "02",
     title: "Raisonner",
     description:
-      "Apprendre à analyser un problème, identifier les outils pertinents et construire une démonstration rigoureuse.",
+      "Nous apprenons à analyser un problème, à identifier les outils pertinents et à construire un raisonnement rigoureux, étape par étape.",
   },
   {
     number: "03",
     title: "Progresser",
     description:
-      "Développer des méthodes de travail efficaces et gagner progressivement en autonomie et en confiance.",
+      "Je vous transmets des méthodes de travail efficaces pour gagner en autonomie, aborder les exercices avec confiance et progresser durablement.",
   },
 ];
 
@@ -95,9 +95,11 @@ export default function Home() {
           </h1>
 
           <p className="mt-8 max-w-xl text-base leading-8 text-muted sm:text-lg">
-            Un accompagnement individuel en mathématiques et en physique,
-            du collège aux classes préparatoires. Une pédagogie exigeante,
-            adaptée au niveau, aux objectifs et au rythme de chaque élève.
+            Je propose un accompagnement individuel en mathématiques et en
+            physique, du collège aux classes préparatoires. Mon objectif :
+            vous aider à comprendre en profondeur, à développer un raisonnement
+            rigoureux et à atteindre vos objectifs, avec une méthode adaptée à
+            votre niveau et à vos ambitions.
           </p>
 
           {/* Boutons principaux */}
@@ -137,25 +139,18 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Illustration mathématique */}
-        <div className="relative mx-auto w-full max-w-xl">
-          <div className="relative overflow-hidden rounded-[2rem] border border-border bg-background-secondary p-7 sm:p-10 lg:p-12">
-            <div className="flex items-center justify-between">
-              <p className="text-[10px] uppercase tracking-[0.2em] text-muted">
-                Carnet de recherche
-              </p>
-
-              <span className="font-mono text-[10px] text-muted">
-                FIG. 001
-              </span>
-            </div>
-
-            <div className="my-10 flex items-center justify-center">
+        {/* Illustration mathématique : formules au premier plan */}
+        <div className="relative mx-auto w-full max-w-xl py-5 sm:py-8">
+          <div className="relative isolate min-h-[440px] overflow-hidden rounded-[2rem] border border-border bg-background-secondary sm:min-h-[500px]">
+            {/* Graphique en arrière-plan */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.22]"
+            >
               <svg
-                viewBox="0 0 320 240"
-                role="img"
-                aria-label="Courbe mathématique représentée dans un repère"
-                className="w-full max-w-sm"
+                viewBox="0 0 320 280"
+                className="w-[95%] max-w-md"
+                fill="none"
               >
                 <defs>
                   <pattern
@@ -166,102 +161,105 @@ export default function Home() {
                   >
                     <path
                       d="M 24 0 L 0 0 0 24"
-                      fill="none"
-                      stroke="#c9c2b4"
+                      stroke="#77745a"
                       strokeWidth="0.7"
                     />
                   </pattern>
                 </defs>
 
                 <rect
-                  x="20"
+                  x="10"
                   y="10"
-                  width="280"
-                  height="210"
+                  width="300"
+                  height="260"
                   rx="8"
                   fill="url(#mathematical-grid)"
-                  opacity="0.7"
                 />
 
                 <path
-                  d="M 30 175 H 292"
+                  d="M 25 190 H 300 M 160 255 V 20"
                   stroke="#77745a"
-                  strokeWidth="1.2"
+                  strokeWidth="1.5"
                 />
 
                 <path
-                  d="M 160 205 V 20"
+                  d="M 291 184 L 301 190 L 291 196 M 154 28 L 160 18 L 166 28"
                   stroke="#77745a"
-                  strokeWidth="1.2"
+                  strokeWidth="1.5"
                 />
 
                 <path
-                  d="M 286 169 L 294 175 L 286 181"
-                  fill="none"
+                  d="M 25 65 C 80 220 115 225 160 190 S 245 45 295 65"
                   stroke="#77745a"
-                  strokeWidth="1.2"
-                />
-
-                <path
-                  d="M 154 28 L 160 20 L 166 28"
-                  fill="none"
-                  stroke="#77745a"
-                  strokeWidth="1.2"
-                />
-
-                <path
-                  d="M 35 65 C 80 195, 115 205, 160 175 S 245 40, 286 55"
-                  fill="none"
-                  stroke="#77745a"
-                  strokeWidth="2.5"
+                  strokeWidth="3"
                   strokeLinecap="round"
                 />
 
-                <circle cx="160" cy="175" r="4" fill="#77745a" />
-
-                <text
-                  x="270"
-                  y="163"
-                  fill="#77745a"
-                  fontSize="11"
-                  fontFamily="serif"
-                  fontStyle="italic"
-                >
-                  x
-                </text>
-
-                <text
-                  x="170"
-                  y="32"
-                  fill="#77745a"
-                  fontSize="11"
-                  fontFamily="serif"
-                  fontStyle="italic"
-                >
-                  y
-                </text>
+                <path
+                  d="M 25 230 Q 160 -20 295 230"
+                  stroke="#77745a"
+                  strokeWidth="1.5"
+                  strokeDasharray="5 6"
+                />
               </svg>
             </div>
 
-            <div className="border-t border-border pt-6">
+            {/* En-tête */}
+            <div className="relative z-10 flex items-center justify-between border-b border-border/70 px-6 py-5 sm:px-8">
+              <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-muted">
+                Carnet de recherche
+              </p>
+
+              <span className="font-mono text-[10px] text-muted">
+                FIG. 001
+              </span>
+            </div>
+
+            {/* Formules au premier plan */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 z-20 select-none"
+            >
+              <span className="absolute left-[7%] top-[19%] rotate-[-8deg] font-serif text-2xl text-[#514e3c] sm:text-3xl">
+                ∫ f(x) dx
+              </span>
+
+              <span className="absolute right-[7%] top-[23%] rotate-[6deg] font-serif text-xl text-[#514e3c] sm:text-2xl">
+                E = mc²
+              </span>
+
+              <span className="absolute left-[10%] top-[43%] rotate-[4deg] font-serif text-lg text-[#514e3c] sm:text-xl">
+                ∇ · E = ρ / ε₀
+              </span>
+
+              <span className="absolute right-[8%] top-[51%] rotate-[-7deg] font-serif text-2xl text-[#514e3c] sm:text-3xl">
+                F = ma
+              </span>
+
+              <span className="absolute bottom-[25%] left-[12%] rotate-[-5deg] font-serif text-xl text-[#514e3c] sm:text-2xl">
+                ∑ xᵢ²
+              </span>
+
+              <span className="absolute bottom-[20%] right-[8%] rotate-[5deg] font-serif text-lg text-[#514e3c] sm:text-xl">
+                P(A ∩ B)
+              </span>
+
+              <span className="absolute bottom-[10%] left-[34%] rotate-[-3deg] font-serif text-lg text-[#514e3c] sm:text-xl">
+                f′(x) = lim
+              </span>
+            </div>
+
+            {/* Signature éditoriale en bas */}
+            <div className="absolute inset-x-0 bottom-0 z-30 border-t border-border/70 bg-background-secondary/90 px-6 py-5 backdrop-blur-[2px] sm:px-8">
               <p className="font-serif text-xl italic sm:text-2xl">
                 « La méthode avant le résultat. »
               </p>
 
-              <p className="mt-3 max-w-xs text-xs leading-6 text-muted">
-                Développer les bons réflexes, structurer sa pensée et
-                comprendre pourquoi une méthode fonctionne.
+              <p className="mt-2 max-w-xs text-xs leading-6 text-muted">
+                Comprendre les concepts, relier les idées et construire un
+                raisonnement rigoureux.
               </p>
             </div>
-          </div>
-
-          {/* Étiquette de formation */}
-          <div className="absolute -bottom-5 -left-2 rounded-xl border border-border bg-surface px-5 py-4 shadow-sm sm:-left-5">
-            <p className="text-[10px] uppercase tracking-[0.15em] text-muted">
-              Formation scientifique
-            </p>
-
-            <p className="mt-1 text-sm font-medium">CentraleSupélec</p>
           </div>
         </div>
       </section>
@@ -274,7 +272,15 @@ export default function Home() {
               key={item.label}
               className="px-5 py-7 sm:px-8 sm:py-9"
             >
-              <p className="font-serif text-3xl tracking-tight sm:text-4xl">
+              <p
+                className={`font-serif tracking-tight ${
+                  item.number === "CentraleSupélec"
+                    ? "text-2xl sm:text-3xl"
+                    : item.number === "Prépa scientifique"
+                      ? "text-xl sm:text-2xl"
+                      : "text-3xl sm:text-4xl"
+                }`}
+              >
                 {item.number}
               </p>
 
@@ -287,26 +293,33 @@ export default function Home() {
       </section>
 
       {/* Méthode pédagogique */}
-      <section className="mx-auto max-w-[1440px] px-6 py-20 sm:px-10 sm:py-24 lg:px-16 lg:py-28">
-        <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-          <div>
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-accent">
+      <section className="mx-auto max-w-[1440px] px-6 py-20 sm:px-10 sm:py-28 lg:px-16 lg:py-32">
+        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+          {/* Introduction de la section */}
+          <div className="max-w-xl lg:sticky lg:top-12 lg:self-start">
+            <p className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-accent">
+              <span className="h-px w-8 bg-accent" />
               Une pédagogie structurée
             </p>
 
-            <h2 className="mt-5 max-w-lg text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
-              Apprendre à penser, pas seulement à appliquer.
+            <h2 className="mt-6 text-4xl font-medium leading-[1.12] tracking-tight sm:text-5xl">
+              Apprendre à penser,
+              <br />
+              <span className="font-serif italic text-accent">
+                pas seulement à appliquer.
+              </span>
             </h2>
 
-            <p className="mt-6 max-w-md text-sm leading-7 text-muted sm:text-base">
-              L'objectif est de construire des bases solides, de développer
-              le raisonnement et de rendre chaque élève progressivement
-              autonome face aux exercices.
+            <p className="mt-7 max-w-md text-sm leading-8 text-muted sm:text-base">
+              Je ne cherche pas seulement à vous aider à réussir le prochain
+              exercice. Je veux vous donner les outils pour comprendre les
+              notions, structurer votre raisonnement et devenir progressivement
+              autonome.
             </p>
 
             <a
               href="/methode"
-              className="group mt-8 inline-flex items-center gap-3 text-sm font-medium transition-colors hover:text-accent"
+              className="group mt-9 inline-flex min-h-11 items-center gap-3 border-b border-border pb-2 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
             >
               Découvrir ma méthode
 
@@ -314,24 +327,32 @@ export default function Home() {
                 →
               </span>
             </a>
+
+            <div className="mt-12 hidden border-t border-border pt-5 lg:block">
+              <p className="text-xs leading-6 text-muted">
+                Une approche fondée sur la compréhension, la rigueur et
+                l'autonomie.
+              </p>
+            </div>
           </div>
 
-          <div className="divide-y divide-border border-y border-border">
+          {/* Les trois piliers */}
+          <div className="border-t border-border">
             {pillars.map((pillar) => (
               <article
                 key={pillar.number}
-                className="group grid gap-4 py-7 sm:grid-cols-[60px_1fr] sm:gap-6 sm:py-8"
+                className="group grid gap-4 border-b border-border py-8 sm:grid-cols-[56px_1fr] sm:gap-7 sm:py-10 lg:py-12"
               >
-                <p className="font-mono text-xs text-accent">
+                <p className="pt-1 font-mono text-xs tracking-wider text-accent">
                   {pillar.number}
                 </p>
 
                 <div>
-                  <h3 className="text-xl font-medium tracking-tight transition-colors group-hover:text-accent sm:text-2xl">
+                  <h3 className="text-2xl font-medium tracking-tight transition-colors group-hover:text-accent sm:text-3xl">
                     {pillar.title}
                   </h3>
 
-                  <p className="mt-3 max-w-lg text-sm leading-7 text-muted">
+                  <p className="mt-4 max-w-lg text-sm leading-7 text-muted sm:leading-8">
                     {pillar.description}
                   </p>
                 </div>
@@ -342,7 +363,7 @@ export default function Home() {
       </section>
 
       {/* Appel à l'action */}
-      <section className="mx-6 mb-10 rounded-[1.75rem] bg-background-secondary px-6 py-12 sm:mx-10 sm:px-10 sm:py-14 lg:mx-16 lg:px-16">
+      <section className="mx-6 mb-10 rounded-[1.75rem] bg-background-secondary px-6 py-12 sm:mx-10 sm:px-10 sm:py-14 lg:mx-16 lg:px-16 lg:py-16">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
           <div>
             <p className="text-xs uppercase tracking-[0.2em] text-accent">
@@ -354,8 +375,8 @@ export default function Home() {
             </h2>
 
             <p className="mt-4 max-w-lg text-sm leading-7 text-muted">
-              Parlons du niveau de l'élève, de ses difficultés et de ses
-              ambitions afin d'identifier ses besoins.
+              Parlons de votre niveau, de vos difficultés et de vos ambitions
+              pour définir ensemble un accompagnement adapté à vos besoins.
             </p>
           </div>
 

@@ -1,325 +1,331 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+
 const levels = [
   {
     number: "01",
     level: "Collège",
-    title: "Construire des bases solides",
+    classes: "De la 6e à la 3e",
+    title: "Acquérir des bases solides en mathématiques",
     description:
-      "Consolider les fondamentaux, acquérir de bons réflexes et développer une compréhension durable des notions mathématiques.",
-    subjects: ["Calcul", "Géométrie", "Problèmes", "Préparation aux contrôles"],
-    audience: "Pour gagner en confiance et en autonomie.",
+      "Reprendre les notions du programme, approfondir les chapitres étudiés en classe et préparer les contrôles ainsi que le diplôme national du brevet.",
+    subjects: [
+      {
+        name: "Nombres et calculs",
+        chapters:
+          "Fractions, nombres relatifs, puissances, calcul littéral, équations.",
+      },
+      {
+        name: "Proportionnalité",
+        chapters:
+          "Pourcentages, échelles, vitesses, rapports et proportionnalité.",
+      },
+      {
+        name: "Géométrie",
+        chapters:
+          "Théorème de Pythagore, théorème de Thalès, triangles, transformations et angles.",
+      },
+      {
+        name: "Fonctions et données",
+        chapters:
+          "Lecture de graphiques, fonctions, statistiques et probabilités.",
+      },
+    ],
+    exam: "Préparation au brevet",
   },
   {
     number: "02",
     level: "Lycée",
-    title: "Approfondir et maîtriser le programme",
+    classes: "De la seconde à la terminale",
+    title: "Maîtriser les programmes du lycée",
     description:
-      "Comprendre les notions du programme, apprendre à structurer les raisonnements et s'entraîner sur des exercices de difficulté progressive.",
+      "Des notions fondamentales de seconde aux chapitres les plus exigeants de terminale, avec un accompagnement adapté aux enseignements suivis.",
     subjects: [
-      "Analyse",
-      "Algèbre",
-      "Probabilités",
-      "Physique",
-      "Préparation au bac",
+      {
+        name: "Mathématiques",
+        chapters:
+          "Fonctions, dérivation, suites, exponentielle, logarithme, intégration et équations.",
+      },
+      {
+        name: "Algèbre et géométrie",
+        chapters:
+          "Vecteurs, produit scalaire, géométrie dans l’espace, équations et systèmes.",
+      },
+      {
+        name: "Probabilités",
+        chapters:
+          "Dénombrement, probabilités conditionnelles, variables aléatoires et lois usuelles.",
+      },
+      {
+        name: "Mathématiques expertes",
+        chapters:
+          "Nombres complexes, arithmétique, matrices et graphes, selon le programme suivi.",
+      },
+      {
+        name: "Physique-chimie",
+        chapters:
+          "Mécanique, énergie, électricité, ondes, transformations chimiques et réactions.",
+      },
     ],
-    audience: "Pour progresser et préparer les échéances scolaires.",
+    exam: "Préparation au baccalauréat",
   },
   {
     number: "03",
     level: "Classes préparatoires",
-    title: "Développer un raisonnement exigeant",
+    classes: "CPGE scientifiques",
+    title: "Approfondir les mathématiques et la physique",
     description:
-      "Approfondir les concepts, travailler la rigueur des démonstrations et apprendre à aborder des problèmes complexes dans l'esprit des concours.",
+      "Un accompagnement exigeant pour comprendre les concepts, maîtriser les méthodes de résolution et se préparer progressivement aux concours des grandes écoles.",
     subjects: [
-      "Mathématiques",
-      "Physique",
-      "Démonstrations",
-      "Exercices de concours",
+      {
+        name: "Analyse",
+        chapters:
+          "Suites, séries, fonctions, développements limités, intégration et équations différentielles.",
+      },
+      {
+        name: "Algèbre linéaire",
+        chapters:
+          "Espaces vectoriels, applications linéaires, matrices, déterminants et réduction.",
+      },
+      {
+        name: "Probabilités",
+        chapters:
+          "Variables aléatoires, lois usuelles, conditionnement et théorèmes de convergence, selon la filière.",
+      },
+      {
+        name: "Physique",
+        chapters:
+          "Mécanique, électromagnétisme, thermodynamique, optique et phénomènes ondulatoires.",
+      },
+      {
+        name: "Méthodes de concours",
+        chapters:
+          "Questions classiques, problèmes longs, rédaction, démonstrations et gestion du temps.",
+      },
     ],
-    audience: "Pour gagner en méthode et préparer les concours.",
+    exam: "Préparation aux concours d'ingénieurs",
   },
 ];
 
-const formats = [
+const otherTracks = [
   {
-    number: "01",
-    title: "Revoir le cours",
+    title: "Filière ECG",
     description:
-      "Clarifier les notions importantes et identifier les points qui doivent être consolidés.",
+      "Accompagnement en mathématiques adapté au programme de mathématiques approfondies ou de mathématiques appliquées.",
   },
   {
-    number: "02",
-    title: "Travailler les exercices",
+    title: "Autres parcours",
     description:
-      "S'entraîner sur des exercices adaptés au niveau et aux objectifs de l'élève.",
-  },
-  {
-    number: "03",
-    title: "Préparer les échéances",
-    description:
-      "Organiser le travail en fonction des contrôles, examens ou concours à préparer.",
+      "Étude de la demande au cas par cas, selon la filière, le programme et les objectifs de l'élève.",
   },
 ];
+
+function SectionLabel({ children }: { children: ReactNode }) {
+  return (
+    <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted">
+      {children}
+    </p>
+  );
+}
 
 export default function CoursPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <main className="bg-background text-foreground">
       {/* En-tête */}
-      <header className="flex items-center justify-between border-b border-border px-6 py-5 sm:px-10 lg:px-16">
-        <p className="text-xs uppercase tracking-[0.18em] text-muted">
-          Accompagnement · Les cours
-        </p>
+      <section className="px-6 pb-16 pt-16 sm:px-10 sm:pb-20 sm:pt-20 lg:px-16 lg:pb-24 lg:pt-24">
+        <div className="mx-auto max-w-6xl">
+          <SectionLabel>Les cours · Matières et programmes</SectionLabel>
 
-        <a
-          href="/contact"
-          className="group flex items-center gap-2 text-sm transition-colors hover:text-accent"
-        >
-          Parlons de vos objectifs
-          <span className="transition-transform duration-200 group-hover:translate-x-1">
-            ↗
-          </span>
-        </a>
-      </header>
+          <div className="mt-7 grid gap-8 lg:grid-cols-[1.4fr_0.6fr] lg:items-end lg:gap-16">
+            <div>
+              <h1 className="max-w-4xl text-4xl font-normal leading-[1.12] tracking-[-0.045em] sm:text-5xl lg:text-6xl">
+                Des programmes scolaires aux concours des grandes écoles.
+              </h1>
 
-      {/* Introduction */}
-      <section className="mx-auto max-w-[1200px] px-6 py-20 sm:px-10 sm:py-24 lg:px-16 lg:py-28">
-        <div className="flex items-center gap-3">
-          <span className="h-px w-9 bg-accent" />
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted">
-            Mathématiques · Physique
-          </p>
-        </div>
+              <p className="mt-7 max-w-2xl text-base leading-8 text-muted sm:text-lg">
+                Mathématiques, physique et préparation aux examens :
+                découvrez les matières enseignées, les principaux chapitres
+                abordés et les niveaux auxquels je propose un accompagnement.
+              </p>
+            </div>
 
-        <h1 className="mt-8 max-w-4xl text-5xl font-medium leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
-          Des cours adaptés
-          <br />
-          <span className="font-serif italic text-accent">
-            à chaque objectif.
-          </span>
-        </h1>
+            <div className="border-t border-border pt-5 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
+              <p className="text-sm leading-7 text-muted">
+                Du collège aux classes préparatoires, les cours sont adaptés
+                au programme officiel, à la filière et aux objectifs de chaque
+                élève.
+              </p>
+            </div>
+          </div>
 
-        <div className="mt-10 grid gap-8 md:grid-cols-[1fr_0.65fr] md:gap-16">
-          <p className="max-w-2xl text-base leading-8 text-muted sm:text-lg">
-            Consolider ses connaissances, préparer un examen ou approfondir
-            les notions scientifiques : chaque accompagnement est construit
-            autour du niveau, des besoins et des ambitions de l'élève.
-          </p>
-
-          <div className="border-l border-border pl-6">
-            <p className="font-serif text-2xl italic leading-snug">
-              Une compréhension solide, une méthode rigoureuse et un travail
-              adapté aux objectifs.
-            </p>
+          <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-border pt-5 text-sm text-muted sm:mt-16">
+            <span>Collège</span>
+            <span>Lycée</span>
+            <span>Classes préparatoires</span>
+            <span>Examens et concours</span>
           </div>
         </div>
       </section>
 
-      {/* Niveaux */}
-      <section className="border-y border-border bg-surface">
-        <div className="mx-auto max-w-[1200px] px-6 py-20 sm:px-10 sm:py-24 lg:px-16 lg:py-28">
-          <div className="max-w-2xl">
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-accent">
-              Les niveaux
-            </p>
-
-            <h2 className="mt-5 text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
-              Un accompagnement à chaque étape.
-            </h2>
-
-            <p className="mt-6 text-sm leading-7 text-muted sm:text-base">
-              Le contenu des séances dépend du programme suivi, des acquis
-              de l'élève et des objectifs définis ensemble.
-            </p>
-          </div>
-
-          <div className="mt-14 space-y-5">
-            {levels.map((level) => (
-              <article
-                key={level.number}
-                className="group rounded-2xl border border-border bg-background p-6 transition-all duration-300 hover:border-accent/50 hover:shadow-sm sm:p-9"
-              >
-                <div className="grid gap-7 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
-                  <div>
-                    <div className="flex items-center gap-3">
-                      <span className="font-mono text-xs text-accent">
-                        {level.number}
-                      </span>
-
-                      <span className="h-px w-7 bg-border" />
-
-                      <p className="text-xs uppercase tracking-[0.15em] text-muted">
-                        {level.level}
-                      </p>
-                    </div>
-
-                    <h3 className="mt-5 max-w-md text-2xl font-medium leading-snug tracking-tight sm:text-3xl">
-                      {level.title}
-                    </h3>
-
-                    <p className="mt-5 text-sm leading-7 text-muted">
-                      {level.audience}
-                    </p>
-                  </div>
-
-                  <div>
-                    <p className="text-sm leading-7 text-muted">
-                      {level.description}
-                    </p>
-
-                    <div className="mt-6 flex flex-wrap gap-2">
-                      {level.subjects.map((subject) => (
-                        <span
-                          key={subject}
-                          className="rounded-full border border-border px-3 py-2 text-xs text-muted transition-colors group-hover:border-accent/40"
-                        >
-                          {subject}
-                        </span>
-                      ))}
-                    </div>
-
-                    <a
-                      href={`/contact?niveau=${encodeURIComponent(level.level)}`}
-                      className="group/link mt-7 inline-flex items-center gap-3 text-sm font-medium transition-colors hover:text-accent"
-                    >
-                      Discuter de ce niveau
-
-                      <span className="text-accent transition-transform duration-200 group-hover/link:translate-x-1">
-                        →
-                      </span>
-                    </a>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Formats de cours */}
-      <section className="mx-auto max-w-[1200px] px-6 py-20 sm:px-10 sm:py-24 lg:px-16 lg:py-28">
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <div>
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-accent">
-              Les séances
-            </p>
-
-            <h2 className="mt-5 text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
-              Du cours à la maîtrise.
-            </h2>
-
-            <p className="mt-6 text-sm leading-7 text-muted sm:text-base">
-              Selon les besoins, une séance peut privilégier la compréhension
-              du cours, l'entraînement ou la préparation d'une échéance.
-            </p>
-
-            <a
-              href="/methode"
-              className="group mt-8 inline-flex items-center gap-3 text-sm font-medium hover:text-accent"
+      {/* Programmes détaillés */}
+      <section className="px-6 pb-20 sm:px-10 sm:pb-24 lg:px-16 lg:pb-28">
+        <div className="mx-auto max-w-6xl space-y-20 sm:space-y-24">
+          {levels.map((level) => (
+            <article
+              key={level.number}
+              className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16"
             >
-              Découvrir ma méthode
+              <div className="lg:sticky lg:top-10 lg:self-start">
+                <div className="flex items-center gap-4">
+                  <span className="text-sm tabular-nums text-muted">
+                    {level.number}
+                  </span>
+                  <span className="h-px w-10 bg-border" />
+                  <span className="text-xs uppercase tracking-[0.16em] text-muted">
+                    {level.classes}
+                  </span>
+                </div>
 
-              <span className="text-accent transition-transform duration-200 group-hover:translate-x-1">
-                →
-              </span>
-            </a>
-          </div>
+                <h2 className="mt-6 text-3xl font-normal leading-tight tracking-[-0.035em] sm:text-4xl">
+                  {level.level}
+                </h2>
 
-          <div className="divide-y divide-border border-y border-border">
-            {formats.map((format) => (
-              <article
-                key={format.number}
-                className="grid gap-4 py-7 sm:grid-cols-[55px_1fr] sm:gap-6 sm:py-8"
-              >
-                <p className="font-mono text-xs text-accent">
-                  {format.number}
+                <h3 className="mt-5 max-w-md text-lg leading-7">
+                  {level.title}
+                </h3>
+
+                <p className="mt-4 max-w-md text-sm leading-7 text-muted">
+                  {level.description}
                 </p>
 
-                <div>
-                  <h3 className="text-xl font-medium tracking-tight sm:text-2xl">
-                    {format.title}
-                  </h3>
-
-                  <p className="mt-3 max-w-xl text-sm leading-7 text-muted">
-                    {format.description}
-                  </p>
+                <div className="mt-7 inline-flex border border-border px-4 py-2.5 text-xs tracking-wide text-muted">
+                  {level.exam}
                 </div>
-              </article>
-            ))}
+              </div>
+
+              <div className="border-t border-border">
+                {level.subjects.map((subject) => (
+                  <div
+                    key={subject.name}
+                    className="grid gap-2 border-b border-border py-5 sm:grid-cols-[minmax(150px,0.7fr)_1.3fr] sm:gap-8 sm:py-6"
+                  >
+                    <h4 className="text-sm font-medium">{subject.name}</h4>
+
+                    <p className="text-sm leading-7 text-muted">
+                      {subject.chapters}
+                    </p>
+                  </div>
+                ))}
+
+                <p className="pt-5 text-xs leading-6 text-muted">
+                  Liste indicative : les chapitres sont sélectionnés selon
+                  le niveau, le programme effectivement suivi et les besoins
+                  de l'élève.
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Autres filières */}
+      <section className="border-y border-border bg-surface px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
+        <div className="mx-auto max-w-6xl">
+          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+            <div>
+              <SectionLabel>Autres filières</SectionLabel>
+
+              <h2 className="mt-5 max-w-lg text-3xl font-normal leading-tight tracking-[-0.035em] sm:text-4xl">
+                Un programme différent ? Étudions votre besoin.
+              </h2>
+
+              <p className="mt-5 max-w-md text-sm leading-7 text-muted">
+                Chaque filière possède ses propres exigences. Le contenu
+                proposé dépend du programme officiel, du niveau de l'élève
+                et des chapitres à travailler.
+              </p>
+            </div>
+
+            <div className="border-t border-border">
+              {otherTracks.map((track) => (
+                <article
+                  key={track.title}
+                  className="grid gap-3 border-b border-border py-6 sm:grid-cols-[0.7fr_1.3fr] sm:gap-8"
+                >
+                  <h3 className="text-sm font-medium">{track.title}</h3>
+                  <p className="text-sm leading-7 text-muted">
+                    {track.description}
+                  </p>
+                </article>
+              ))}
+
+              <p className="pt-5 text-xs leading-6 text-muted">
+                Pour toute autre filière ou tout autre besoin, contactez-moi
+                en précisant la classe, la matière et les objectifs visés.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Modalités */}
-      <section className="bg-background-secondary px-6 py-16 sm:px-10 sm:py-20 lg:px-16">
-        <div className="mx-auto grid max-w-[1200px] gap-10 md:grid-cols-3">
-          <article>
-            <p className="font-serif text-2xl italic">01</p>
-            <h3 className="mt-4 text-lg font-medium">Cours en ligne</h3>
-            <p className="mt-3 text-sm leading-7 text-muted">
-              Des séances à distance, depuis un environnement de travail
-              adapté aux besoins de l'élève.
-            </p>
-          </article>
+      {/* Examens et concours */}
+      <section className="px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
+        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div>
+            <SectionLabel>Examens et concours</SectionLabel>
 
-          <article>
-            <p className="font-serif text-2xl italic">02</p>
-            <h3 className="mt-4 text-lg font-medium">Suivi personnalisé</h3>
-            <p className="mt-3 text-sm leading-7 text-muted">
-              Un contenu et un rythme adaptés aux objectifs et aux difficultés
-              rencontrées.
-            </p>
-          </article>
+            <h2 className="mt-5 max-w-lg text-3xl font-normal leading-tight tracking-[-0.035em] sm:text-4xl">
+              Préparer une échéance avec un objectif précis.
+            </h2>
+          </div>
 
-          <article>
-            <p className="font-serif text-2xl italic">03</p>
-            <h3 className="mt-4 text-lg font-medium">Objectifs définis ensemble</h3>
-            <p className="mt-3 text-sm leading-7 text-muted">
-              Un premier échange permet de clarifier les besoins avant de
-              définir les priorités de travail.
-            </p>
-          </article>
+          <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
+            <div className="border-t border-border pt-4">
+              <h3 className="text-base">Brevet et baccalauréat</h3>
+              <p className="mt-3 text-sm leading-7 text-muted">
+                Révision des chapitres au programme, exercices types,
+                annales et entraînement aux épreuves.
+              </p>
+            </div>
+
+            <div className="border-t border-border pt-4">
+              <h3 className="text-base">Concours des grandes écoles</h3>
+              <p className="mt-3 text-sm leading-7 text-muted">
+                Approfondissement du cours, résolution de problèmes,
+                rédaction rigoureuse et entraînement sur des sujets de
+                concours adaptés à la filière.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Appel à l'action */}
-      <section className="mx-6 my-10 rounded-[1.75rem] border border-border bg-surface px-6 py-12 sm:mx-10 sm:px-10 sm:py-14 lg:mx-16 lg:px-16">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
-          <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-accent">
-              Premier échange
-            </p>
+      {/* Encadré de contact */}
+      <section className="mx-3 my-10 sm:mx-5 lg:mx-8">
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 rounded-2xl border border-border bg-surface px-6 py-12 sm:px-10 sm:py-14 lg:flex-row lg:items-end lg:px-16">
+          <div className="max-w-2xl">
+            <SectionLabel>Faisons le point</SectionLabel>
 
-            <h2 className="mt-4 max-w-2xl text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
-              Quel accompagnement correspond à vos besoins ?
+            <h2 className="mt-5 text-3xl font-normal leading-tight tracking-[-0.035em] sm:text-4xl">
+              Parlons du niveau et des objectifs de votre enfant.
             </h2>
 
             <p className="mt-4 max-w-xl text-sm leading-7 text-muted">
-              Présentez-moi le niveau de l'élève, ses objectifs et les
-              difficultés rencontrées afin que nous puissions en discuter.
+              Vous souhaitez un accompagnement en mathématiques ou en
+              physique ? Présentez-moi votre situation et les objectifs
+              visés pour que nous puissions échanger sur vos besoins.
             </p>
           </div>
 
-          <a
+          <Link
             href="/contact"
-            className="group inline-flex min-h-[56px] shrink-0 items-center justify-center gap-4 rounded-full bg-[#292820] px-7 py-4 text-sm font-medium text-[#f7f4ed] transition-colors hover:bg-[#625f49]"
+            className="inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-[#292820] px-6 py-3.5 text-sm text-[#f7f4ed] transition-colors duration-200 hover:bg-[#62634d]"
           >
-            <span>Parlons de vos objectifs</span>
-
-            <span
-              aria-hidden="true"
-              className="transition-transform duration-200 group-hover:translate-x-1"
-            >
-              ↗
-            </span>
-          </a>
+            Échanger sur vos objectifs
+            <span aria-hidden="true">↗</span>
+          </Link>
         </div>
       </section>
-
-      {/* Pied de page */}
-      <footer className="flex flex-col justify-between gap-3 border-t border-border px-6 py-7 text-xs text-muted sm:flex-row sm:items-center sm:px-10 lg:px-16">
-        <p>Ryan Kerrache — Cours particuliers</p>
-        <p>Mathématiques · Physique · Méthodologie</p>
-        <p>© 2026 Ryan Kerrache</p>
-      </footer>
-    </div>
+    </main>
   );
 }

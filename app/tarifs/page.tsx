@@ -11,7 +11,7 @@ const offres = [
       "Compréhension du cours",
       "Exercices et méthodologie",
     ],
-    tarif: "40 €",
+    tarif: "35 €",
     unite: "/ heure",
   },
   {
@@ -20,7 +20,7 @@ const offres = [
     description:
       "Approfondir les notions, gagner en rigueur et préparer sereinement les échéances importantes.",
     details: [
-      "Mathématiques et physique",
+      "Mathématiques et physique-chimie",
       "Préparation aux contrôles et examens",
       "Méthodes de résolution",
     ],
@@ -43,58 +43,86 @@ const offres = [
   },
 ];
 
+const etapes = [
+  {
+    numero: "01",
+    titre: "Un premier échange",
+    texte:
+      "Nous faisons le point sur le niveau, les difficultés et les objectifs de l'élève.",
+  },
+  {
+    numero: "02",
+    titre: "Un accompagnement personnalisé",
+    texte:
+      "Chaque séance est adaptée au programme scolaire et aux besoins de l'élève.",
+  },
+  {
+    numero: "03",
+    titre: "Un suivi régulier",
+    texte:
+      "Nous adaptons le travail au fil des progrès et des échéances.",
+  },
+];
+
 export default function TarifsPage() {
   return (
-    <div className="min-h-screen bg-[#f7f4ed] text-[#292820]">
+    <main className="min-h-screen bg-background text-foreground">
       {/* En-tête */}
-      <section className="mx-auto max-w-6xl px-6 pb-16 pt-20 sm:px-10 md:pt-28">
-        <div className="mb-8 flex items-center gap-3">
-          <span className="h-px w-10 bg-[#77745a]" />
-          <p className="text-xs font-medium uppercase tracking-[0.24em] text-[#77745a]">
-            Tarifs & accompagnement
-          </p>
-        </div>
+      <section className="px-6 pb-16 pt-16 sm:px-10 sm:pb-20 sm:pt-20 lg:px-16 lg:pb-24 lg:pt-24">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-8 flex items-center gap-3">
+            <span className="h-px w-10 bg-[#77745a]" />
 
-        <div className="grid gap-10 md:grid-cols-[1.2fr_0.8fr] md:items-end">
-          <div>
-            <h1 className="max-w-3xl text-4xl font-normal leading-[1.12] tracking-[-0.04em] sm:text-5xl md:text-6xl">
-              Un accompagnement à la hauteur de vos ambitions.
-            </h1>
-
-            <p className="mt-7 max-w-xl text-base leading-8 text-[#777267] sm:text-lg">
-              Des cours individuels adaptés au niveau, aux objectifs et au
-              rythme de chaque élève, du collège aux classes préparatoires.
+            <p className="text-xs font-medium uppercase tracking-[0.24em] text-muted">
+              Tarifs & accompagnement
             </p>
           </div>
 
-          <div className="border-t border-[#e3ddd1] pt-6 md:justify-self-end md:border-t-0 md:text-right">
-            <p className="text-sm text-[#777267]">
-              Cours particuliers individuels
-            </p>
-            <p className="mt-2 text-4xl font-light tracking-tight">
-              Dès 40 €<span className="text-base text-[#777267]"> / h</span>
-            </p>
-            <p className="mt-3 text-sm text-[#777267]">
-              En ligne · Sur rendez-vous
-            </p>
+          <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-16">
+            <div>
+              <h1 className="max-w-3xl text-4xl font-normal leading-[1.12] tracking-[-0.04em] sm:text-5xl lg:text-6xl">
+                Un accompagnement à la hauteur de vos ambitions.
+              </h1>
+
+              <p className="mt-7 max-w-xl text-base leading-8 text-muted sm:text-lg">
+                Des cours particuliers individuels, adaptés au niveau,
+                aux objectifs et au rythme de chaque élève, du collège
+                aux classes préparatoires.
+              </p>
+            </div>
+
+            <div className="border-t border-border pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+              <p className="text-sm text-muted">
+                Cours particuliers individuels
+              </p>
+
+              <p className="mt-2 text-4xl font-light tracking-tight">
+                Dès 35 €
+                <span className="text-base text-muted"> / h</span>
+              </p>
+
+              <p className="mt-3 text-sm text-muted">
+                En ligne · Sur rendez-vous
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Cartes tarifaires */}
-      <section className="mx-auto max-w-6xl px-6 pb-24 sm:px-10">
-        <div className="grid gap-5 md:grid-cols-3">
+      <section className="px-6 pb-20 sm:px-10 sm:pb-24 lg:px-16 lg:pb-28">
+        <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-3">
           {offres.map((offre) => (
             <article
               key={offre.niveau}
               className={`relative flex flex-col rounded-2xl border p-7 sm:p-8 ${
                 offre.recommande
                   ? "border-[#77745a] bg-[#efe8dc]"
-                  : "border-[#e3ddd1] bg-[#fcfaf6]"
+                  : "border-border bg-surface"
               }`}
             >
               {offre.recommande && (
-                <span className="absolute right-6 top-6 rounded-full bg-[#77745a] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-[#fcfaf6]">
+                <span className="absolute right-5 top-5 rounded-full bg-[#77745a] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-[#fcfaf6]">
                   Populaire
                 </span>
               )}
@@ -103,26 +131,29 @@ export default function TarifsPage() {
                 {offre.niveau}
               </p>
 
-              <h2 className="mt-7 text-2xl font-normal tracking-tight">
+              <h2 className="mt-7 pr-16 text-2xl font-normal tracking-tight">
                 {offre.titre}
               </h2>
 
-              <p className="mt-4 min-h-[96px] text-sm leading-7 text-[#777267]">
+              <p className="mt-4 min-h-[96px] text-sm leading-7 text-muted">
                 {offre.description}
               </p>
 
-              <div className="mt-7 border-t border-[#dcd4c7] pt-6">
+              <div className="mt-7 border-t border-border pt-6">
                 <p className="text-4xl font-light tracking-tight">
                   {offre.tarif}
                 </p>
-                <p className="mt-1 text-sm text-[#777267]">{offre.unite}</p>
+
+                <p className="mt-1 text-sm text-muted">
+                  {offre.unite}
+                </p>
               </div>
 
               <ul className="mt-7 space-y-4">
                 {offre.details.map((detail) => (
                   <li
                     key={detail}
-                    className="flex items-start gap-3 text-sm leading-6 text-[#514f44]"
+                    className="flex items-start gap-3 text-sm leading-6"
                   >
                     <span
                       className="mt-0.5 text-[#77745a]"
@@ -130,6 +161,7 @@ export default function TarifsPage() {
                     >
                       ↗
                     </span>
+
                     <span>{detail}</span>
                   </li>
                 ))}
@@ -140,7 +172,7 @@ export default function TarifsPage() {
                 className={`mt-9 inline-flex min-h-12 items-center justify-center gap-3 rounded-full px-5 py-3 text-sm font-medium transition-colors ${
                   offre.recommande
                     ? "bg-[#292820] text-[#f7f4ed] hover:bg-[#625f49]"
-                    : "border border-[#d6cfc2] text-[#292820] hover:bg-[#efe8dc]"
+                    : "border border-border text-foreground hover:bg-background-secondary"
                 }`}
               >
                 Choisir cette formule
@@ -150,16 +182,16 @@ export default function TarifsPage() {
           ))}
         </div>
 
-        <p className="mt-6 text-xs leading-6 text-[#777267]">
-          Les tarifs affichés sont indicatifs et restent à confirmer selon la
-          durée et les modalités de l'accompagnement.
+        <p className="mx-auto mt-6 max-w-6xl text-xs leading-6 text-muted">
+          Les tarifs sont exprimés en euros par heure de cours individuel.
+          Les modalités pratiques sont précisées lors du premier échange.
         </p>
       </section>
 
       {/* Déroulement des cours */}
-      <section className="border-y border-[#e3ddd1] bg-[#f1ede4]">
-        <div className="mx-auto max-w-6xl px-6 py-16 sm:px-10 md:py-20">
-          <div className="grid gap-12 md:grid-cols-[0.8fr_1.2fr]">
+      <section className="border-y border-border bg-surface">
+        <div className="mx-auto max-w-6xl px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
+          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div>
               <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#77745a]">
                 Comment ça se passe ?
@@ -169,44 +201,28 @@ export default function TarifsPage() {
                 Un cadre clair, dès le premier échange.
               </h2>
 
-              <p className="mt-5 max-w-md text-sm leading-7 text-[#777267]">
+              <p className="mt-5 max-w-md text-sm leading-7 text-muted">
                 Avant de commencer, nous prenons le temps de comprendre les
-                besoins de l'élève afin de proposer un accompagnement pertinent.
+                besoins de l'élève afin de définir un accompagnement pertinent.
               </p>
             </div>
 
-            <div className="space-y-0">
-              {[
-                {
-                  numero: "01",
-                  titre: "Un premier échange",
-                  texte:
-                    "Nous faisons le point sur le niveau, les difficultés et les objectifs.",
-                },
-                {
-                  numero: "02",
-                  titre: "Un accompagnement personnalisé",
-                  texte:
-                    "Chaque séance est préparée en fonction des besoins de l'élève.",
-                },
-                {
-                  numero: "03",
-                  titre: "Un suivi régulier",
-                  texte:
-                    "Nous adaptons le travail au fil des progrès et des échéances.",
-                },
-              ].map((etape) => (
+            <div>
+              {etapes.map((etape) => (
                 <div
                   key={etape.numero}
-                  className="grid grid-cols-[44px_1fr] gap-4 border-t border-[#dcd4c7] py-6"
+                  className="grid grid-cols-[44px_1fr] gap-4 border-t border-border py-6"
                 >
                   <span className="pt-1 text-xs text-[#77745a]">
                     {etape.numero}
                   </span>
 
                   <div>
-                    <h3 className="text-base font-medium">{etape.titre}</h3>
-                    <p className="mt-2 text-sm leading-6 text-[#777267]">
+                    <h3 className="text-base font-medium">
+                      {etape.titre}
+                    </h3>
+
+                    <p className="mt-2 text-sm leading-6 text-muted">
                       {etape.texte}
                     </p>
                   </div>
@@ -217,46 +233,33 @@ export default function TarifsPage() {
         </div>
       </section>
 
-      {/* Questions et contact */}
-      <section className="mx-auto max-w-6xl px-6 py-16 sm:px-10 md:py-20">
-        <div className="flex flex-col gap-8 rounded-2xl border border-[#e3ddd1] bg-[#fcfaf6] p-7 sm:p-10 md:flex-row md:items-center md:justify-between">
-          <div>
-            <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#77745a]">
+      {/* Encadré de contact — design harmonisé avec les autres pages */}
+      <section className="mx-3 my-10 sm:mx-5 lg:mx-8">
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 rounded-2xl border border-border bg-surface px-6 py-12 sm:px-10 sm:py-14 lg:flex-row lg:items-end lg:px-16">
+          <div className="max-w-2xl">
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted">
               Une question ?
             </p>
 
-            <h2 className="mt-4 text-2xl font-normal tracking-tight sm:text-3xl">
+            <h2 className="mt-5 text-3xl font-normal leading-tight tracking-[-0.035em] sm:text-4xl">
               Trouvons la formule adaptée à vos besoins.
             </h2>
 
-            <p className="mt-3 max-w-xl text-sm leading-7 text-[#777267]">
-              Contactez-moi pour discuter de vos objectifs et des modalités
-              des cours.
+            <p className="mt-4 max-w-xl text-sm leading-7 text-muted">
+              Contactez-moi pour discuter du niveau de l'élève, de ses
+              objectifs et des modalités des cours.
             </p>
           </div>
 
           <Link
             href="/contact"
-            className="group inline-flex min-h-14 shrink-0 items-center justify-center gap-4 rounded-full bg-[#292820] px-7 py-4 text-sm font-medium text-[#f7f4ed] transition-colors duration-200 hover:bg-[#625f49]"
+            className="inline-flex shrink-0 items-center justify-center gap-3 self-start rounded-full bg-[#292820] px-6 py-3.5 text-sm text-[#f7f4ed] transition-colors duration-200 hover:bg-[#62634d] lg:self-auto"
           >
-            Me contacter
-            <span
-              aria-hidden="true"
-              className="transition-transform duration-200 group-hover:translate-x-1"
-            >
-              ↗
-            </span>
+            Échanger sur vos objectifs
+            <span aria-hidden="true">↗</span>
           </Link>
         </div>
       </section>
-
-      {/* Pied de page */}
-      <footer className="border-t border-[#e3ddd1] px-6 py-6 sm:px-10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 text-xs text-[#777267] sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Ryan Kerrache</p>
-          <p>Cours particuliers de mathématiques et de physique</p>
-        </div>
-      </footer>
-    </div>
+    </main>
   );
 }

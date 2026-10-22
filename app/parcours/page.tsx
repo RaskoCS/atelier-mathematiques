@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const milestones = [
   {
     number: "01",
@@ -14,8 +16,8 @@ const milestones = [
     title: "Apprendre la rigueur et le raisonnement",
     subtitle: "Lycée Marcelin Berthelot · Saint-Maur-des-Fossés",
     description:
-      "J'ai suivi une classe préparatoire scientifique, d'abord en PCSI, puis en PSI*. Cette formation m'a appris à travailler avec méthode, à approfondir les notions et à aborder des problèmes complexes avec rigueur.",
-    tag: "Major de classe en mathématiques et en physique",
+      "J'ai suivi une classe préparatoire scientifique, d'abord en PCSI, puis en PSI*. Major de ma classe, notamment en mathématiques et en physique, j'y ai appris à travailler avec méthode, à approfondir les notions et à aborder des problèmes complexes avec rigueur.",
+    tag: "PCSI · PSI*",
   },
   {
     number: "03",
@@ -23,8 +25,8 @@ const milestones = [
     title: "Transformer le travail en résultats",
     subtitle: "Concours des grandes écoles scientifiques",
     description:
-      "J'ai été admissible aux concours de plusieurs grandes écoles scientifiques, notamment l'ENS, CentraleSupélec et les Mines. J'ai également été admissible à l'ENS Ulm à deux reprises. Ces années m'ont donné une connaissance concrète des exigences des concours et de la préparation qu'ils nécessitent.",
-    tag: "ENS Ulm · Double admissibilité",
+      "J'ai été admis à Mines Paris, à CentraleSupélec et à l'ENS Paris-Saclay. J'ai également été admissible à l'ENS Ulm à deux reprises. Ces résultats témoignent de mon parcours académique et de ma connaissance concrète des exigences des concours scientifiques.",
+    tag: "Mines Paris · CentraleSupélec · ENS Paris-Saclay",
   },
   {
     number: "04",
@@ -32,7 +34,7 @@ const milestones = [
     title: "Approfondir les sciences et leurs applications",
     subtitle: "CentraleSupélec · Université Paris-Saclay",
     description:
-      "J'ai choisi CentraleSupélec pour poursuivre ma formation scientifique et développer une approche à la fois théorique et appliquée. J'y ai approfondi les mathématiques, les méthodes quantitatives et la résolution de problèmes complexes.",
+      "J'ai choisi CentraleSupélec pour poursuivre ma formation scientifique et développer une approche à la fois théorique et appliquée. J'y approfondis les mathématiques, les méthodes quantitatives et la résolution de problèmes complexes.",
     tag: "Formation d'ingénieur",
   },
   {
@@ -41,7 +43,7 @@ const milestones = [
     title: "Mettre les mathématiques au service de problèmes concrets",
     subtitle: "Centre de Modélisation Mathématique · Santiago, Chili",
     description:
-      "Dans le cadre de mon stage de recherche, je travaille sur des méthodes mathématiques d'optimisation appliquées à la finance. L'objectif est notamment d'étudier comment prendre des décisions d'investissement en tenant compte de l'incertitude et du risque.",
+      "Dans le cadre de mon stage de recherche, je travaille sur des méthodes mathématiques d'optimisation appliquées à la finance. Mes travaux portent notamment sur l'optimisation sous contraintes probabilistes et la gestion dynamique de portefeuilles, avec une attention particulière portée à l'incertitude et au risque.",
     tag: "Mathématiques appliquées · Finance",
   },
 ];
@@ -51,19 +53,19 @@ const strengths = [
     number: "01",
     title: "Une expérience directe des concours",
     description:
-      "Je connais les exigences des classes préparatoires et les difficultés rencontrées face aux exercices et aux épreuves.",
+      "Je connais les exigences des classes préparatoires et les difficultés rencontrées face aux exercices et aux épreuves. Je peux ainsi aider les élèves à comprendre ce qui est attendu et à s'y préparer efficacement.",
   },
   {
     number: "02",
-    title: "Une compréhension en profondeur",
+    title: "Comprendre plutôt que réciter",
     description:
-      "Mon parcours m'a appris à relier les concepts, à comprendre les démonstrations et à construire un raisonnement plutôt qu'à appliquer des recettes.",
+      "Mon parcours m'a appris à relier les concepts, à comprendre les démonstrations et à construire un raisonnement. L'objectif est de maîtriser les idées pour pouvoir les réutiliser dans des situations nouvelles.",
   },
   {
     number: "03",
     title: "Une approche adaptée à chaque élève",
     description:
-      "Je cherche à identifier les difficultés propres à chacun pour travailler les notions, les méthodes et les réflexes qui lui permettront de progresser.",
+      "Chaque élève a ses propres difficultés et ses propres objectifs. Je cherche à identifier ses besoins pour travailler les notions, les méthodes et les réflexes qui lui permettront de progresser durablement.",
   },
 ];
 
@@ -76,7 +78,7 @@ export default function ParcoursPage() {
           À propos · Mon parcours
         </p>
 
-        <a
+        <Link
           href="/contact"
           className="group flex items-center gap-2 text-sm transition-colors hover:text-accent"
         >
@@ -84,7 +86,7 @@ export default function ParcoursPage() {
           <span className="transition-transform duration-200 group-hover:translate-x-1">
             ↗
           </span>
-        </a>
+        </Link>
       </header>
 
       {/* Introduction */}
@@ -112,97 +114,113 @@ export default function ParcoursPage() {
             sur la méthode et la régularité du travail.
           </p>
 
-          <div className="border-l border-border pl-6">
+          <div className="border-l border-accent/50 pl-6">
             <p className="font-serif text-2xl italic leading-snug">
               « Comprendre pourquoi une méthode fonctionne, c'est apprendre
               à la réutiliser. »
             </p>
           </div>
         </div>
-      </section>
 
-      {/* Repères académiques */}
-      <section className="border-y border-border bg-surface">
-        <div className="mx-auto grid max-w-[1200px] grid-cols-1 divide-y divide-border px-6 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-10 lg:px-16">
-          <div className="px-5 py-8 sm:px-8 sm:py-10">
-            <p className="font-serif text-3xl sm:text-4xl">Très Bien</p>
-            <p className="mt-3 text-sm leading-6 text-muted">
-              Mention obtenue au baccalauréat
+        {/* Repères académiques discrets */}
+        <div className="mt-14 grid grid-cols-1 gap-6 border-t border-border pt-7 sm:grid-cols-3 sm:gap-8">
+          <div>
+            <p className="font-serif text-xl italic text-accent">
+              Excellence académique
+            </p>
+            <p className="mt-2 text-sm leading-6 text-muted">
+              Major de classe en mathématiques et en physique
             </p>
           </div>
 
-          <div className="px-5 py-8 sm:px-8 sm:py-10">
-            <p className="font-serif text-3xl sm:text-4xl">2×</p>
-            <p className="mt-3 text-sm leading-6 text-muted">
-              Admissible à l'ENS Ulm
+          <div>
+            <p className="font-serif text-xl italic text-accent">
+              CentraleSupélec
+            </p>
+            <p className="mt-2 text-sm leading-6 text-muted">
+              École d'ingénieurs · Université Paris-Saclay
             </p>
           </div>
 
-          <div className="px-5 py-8 sm:px-8 sm:py-10">
-            <p className="font-serif text-3xl sm:text-4xl">800+</p>
-            <p className="mt-3 text-sm leading-6 text-muted">
-              Heures de cours particuliers dispensées
+          <div>
+            <p className="font-serif text-xl italic text-accent">
+              Expérience pédagogique
+            </p>
+            <p className="mt-2 text-sm leading-6 text-muted">
+              Plus de 800 heures de cours particuliers
             </p>
           </div>
         </div>
       </section>
 
       {/* Chronologie */}
-      <section className="mx-auto max-w-[1200px] px-6 py-20 sm:px-10 sm:py-24 lg:px-16 lg:py-28">
-        <div className="max-w-2xl">
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-accent">
-            Les étapes clés
-          </p>
+      <section className="border-y border-border bg-surface">
+        <div className="mx-auto max-w-[1200px] px-6 py-20 sm:px-10 sm:py-24 lg:px-16 lg:py-28">
+          <div className="max-w-2xl">
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-accent">
+              Les étapes clés
+            </p>
 
-          <h2 className="mt-5 text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
-            Un parcours construit étape par étape.
-          </h2>
+            <h2 className="mt-5 text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
+              Un parcours construit étape par étape.
+            </h2>
 
-          <p className="mt-6 text-sm leading-7 text-muted sm:text-base">
-            Chaque étape m'a apporté de nouvelles compétences et une
-            compréhension plus précise des exigences scientifiques.
-          </p>
-        </div>
+            <p className="mt-6 text-sm leading-7 text-muted sm:text-base">
+              De la formation scientifique à la recherche, chaque étape a
+              renforcé ma capacité à analyser un problème, à raisonner avec
+              rigueur et à trouver une méthode adaptée.
+            </p>
+          </div>
 
-        <div className="mt-16">
-          {milestones.map((milestone, index) => (
-            <article
-              key={milestone.number}
-              className="group grid gap-5 border-t border-border py-9 sm:grid-cols-[90px_1fr] sm:gap-8 sm:py-12"
-            >
-              <div>
-                <p className="font-mono text-xs text-accent">
-                  {milestone.number}
-                </p>
+          <div className="relative mt-16">
+            {/* Ligne verticale de la chronologie */}
+            <div className="absolute bottom-8 left-[15px] top-3 hidden w-px bg-border sm:block" />
 
-                <p className="mt-3 text-xs text-muted">
-                  {milestone.period}
-                </p>
-              </div>
+            {milestones.map((milestone) => (
+              <article
+                key={milestone.number}
+                className="group relative grid gap-5 border-t border-border py-9 sm:grid-cols-[90px_1fr] sm:gap-8 sm:py-12"
+              >
+                <div className="relative">
+                  <div className="flex items-center gap-3 sm:block">
+                    <span className="relative z-10 flex h-[31px] w-[31px] items-center justify-center rounded-full border border-border bg-surface font-mono text-[10px] text-accent transition-colors duration-200 group-hover:border-accent group-hover:bg-background">
+                      {milestone.number}
+                    </span>
 
-              <div className="grid gap-5 lg:grid-cols-[1fr_0.7fr] lg:gap-12">
-                <div>
-                  <h3 className="max-w-xl text-2xl font-medium leading-snug tracking-tight transition-colors group-hover:text-accent sm:text-3xl">
-                    {milestone.title}
-                  </h3>
-
-                  <p className="mt-3 text-xs leading-6 text-muted sm:text-sm">
-                    {milestone.subtitle}
-                  </p>
-
-                  <p className="mt-5 max-w-2xl text-sm leading-7 text-muted sm:text-base">
-                    {milestone.description}
-                  </p>
+                    <p className="text-xs text-muted sm:mt-4">
+                      {milestone.period}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="flex items-start lg:justify-end">
-                  <span className="inline-flex max-w-full rounded-full border border-border bg-surface px-4 py-2 text-xs leading-5 text-foreground">
-                    {milestone.tag}
-                  </span>
+                <div className="grid gap-5 lg:grid-cols-[1fr_0.55fr] lg:gap-12">
+                  <div>
+                    <h3 className="max-w-xl text-2xl font-medium leading-snug tracking-tight transition-colors duration-200 group-hover:text-accent sm:text-3xl">
+                      {milestone.title}
+                    </h3>
+
+                    <p className="mt-3 text-xs leading-6 text-muted sm:text-sm">
+                      {milestone.subtitle}
+                    </p>
+
+                    <p className="mt-5 max-w-2xl text-sm leading-7 text-muted sm:text-base">
+                      {milestone.description}
+                    </p>
+                  </div>
+
+                  <div className="flex items-start lg:justify-end">
+                    <span className="inline-flex max-w-full items-center gap-2 border-b border-accent/40 pb-2 text-xs leading-5 text-foreground">
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                      />
+                      {milestone.tag}
+                    </span>
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -227,13 +245,13 @@ export default function ParcoursPage() {
               </p>
 
               <p className="mt-6 text-base leading-8 text-muted">
-                L'objectif d'un cours n'est pas simplement de terminer un
-                exercice. Il est aussi de comprendre les étapes du raisonnement,
+                Un cours ne consiste pas simplement à terminer un exercice.
+                Il s'agit aussi de comprendre les étapes du raisonnement,
                 de savoir reproduire la démarche et de devenir progressivement
                 autonome.
               </p>
 
-              <a
+              <Link
                 href="/methode"
                 className="group mt-8 inline-flex items-center gap-3 text-sm font-medium transition-colors hover:text-accent"
               >
@@ -242,7 +260,7 @@ export default function ParcoursPage() {
                 <span className="text-accent transition-transform duration-200 group-hover:translate-x-1">
                   →
                 </span>
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -283,7 +301,7 @@ export default function ParcoursPage() {
       </section>
 
       {/* Appel à l'action */}
-      <section className="mx-6 mb-10 rounded-[1.75rem] bg-surface px-6 py-12 sm:mx-10 sm:px-10 sm:py-14 lg:mx-16 lg:px-16">
+      <section className="mx-6 mb-10 rounded-2xl border border-border bg-surface px-6 py-12 sm:mx-10 sm:px-10 sm:py-14 lg:mx-16 lg:px-16">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
           <div>
             <p className="text-xs uppercase tracking-[0.2em] text-accent">
@@ -295,12 +313,12 @@ export default function ParcoursPage() {
             </h2>
 
             <p className="mt-4 max-w-xl text-sm leading-7 text-muted">
-              Présentez-moi votre situation et vos objectifs pour que nous
+              Présentez-moi votre situation et vos objectifs afin que nous
               puissions réfléchir ensemble à la meilleure manière d'avancer.
             </p>
           </div>
 
-          <a
+          <Link
             href="/contact"
             className="group inline-flex min-h-[56px] shrink-0 items-center justify-center gap-4 rounded-full bg-[#292820] px-7 py-4 text-sm font-medium text-[#f7f4ed] transition-colors hover:bg-[#625f49]"
           >
@@ -312,7 +330,7 @@ export default function ParcoursPage() {
             >
               ↗
             </span>
-          </a>
+          </Link>
         </div>
       </section>
 

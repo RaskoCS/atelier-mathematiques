@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Sidebar from "./components/Sidebar";
-import NavigationRail from "./components/NavigationRail";
+
+import DesktopNavigation from "./components/DesktopNavigation";
+import MobileNavigation from "./components/MobileNavigation";
 
 export const metadata: Metadata = {
   title: "Ryan Kerrache | Cours particuliers",
@@ -18,15 +19,12 @@ export default function RootLayout({
     <html lang="fr">
       <body>
         <div className="min-h-screen">
-          {/* Navigation latérale et menu rétractable */}
-          <div className="group/navigation fixed inset-y-0 left-0 z-50 hidden md:block">
-            <NavigationRail />
+          {/* Navigation sur ordinateur */}
+          <DesktopNavigation />
 
-            <div className="pointer-events-none absolute inset-y-0 left-[58px] w-[290px]">
-              <div className="h-full -translate-x-3 opacity-0 transition-all duration-300 ease-out group-hover/navigation:pointer-events-auto group-hover/navigation:translate-x-0 group-hover/navigation:opacity-100">
-                <Sidebar />
-              </div>
-            </div>
+          {/* Navigation sur mobile */}
+          <div className="md:hidden">
+            <MobileNavigation />
           </div>
 
           {/* Contenu principal */}
